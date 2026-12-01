@@ -30,6 +30,16 @@ export default defineType({
     }),
 
     defineField({
+      name: "displayOrder",
+      title: "Display Order",
+      type: "number",
+      group: "content",
+      description:
+        "Add one Founder Page document per founder. 1 appears first, then 2, and so on. Empty = after the numbered founders.",
+      validation: (Rule) => Rule.integer().min(1),
+    }),
+
+    defineField({
       name: "photo",
       title: "Founder Photo",
       type: "image",
@@ -119,6 +129,23 @@ export default defineType({
     }),
 
     defineField({
+      name: "email",
+      title: "Public Email",
+      type: "string",
+      group: "social",
+      description: "Optional. Shown on the Founder page.",
+      validation: (Rule) => Rule.email(),
+    }),
+
+    defineField({
+      name: "whatsapp",
+      title: "WhatsApp Link",
+      type: "url",
+      group: "social",
+      description: "Optional. For example a WhatsApp channel or chat link.",
+    }),
+
+    defineField({
       name: "seoTitle",
       title: "SEO Title",
       type: "string",
@@ -132,6 +159,14 @@ export default defineType({
       rows: 3,
       group: "seo",
     }),
+  ],
+
+  orderings: [
+    {
+      title: "Display order",
+      name: "displayOrderAsc",
+      by: [{ field: "displayOrder", direction: "asc" }],
+    },
   ],
 
   preview: {
