@@ -59,6 +59,10 @@ function getPathsToRevalidate(type: string | undefined, slug: string | undefined
     }
   }
 
+  if (type === "founderPage") paths.add("/founder");
+  if (type === "aboutPage") paths.add("/about");
+  if (type === "contactPage") paths.add("/contact");
+
   if (type === "country") {
     paths.add("/countries");
     if (slug) {

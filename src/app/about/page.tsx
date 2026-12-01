@@ -4,6 +4,9 @@ import { buildMetadata } from "@/lib/seo";
 import { client } from "@/sanity/lib/client";
 import { PortableText } from "@portabletext/react";
 
+// Re-reads Sanity at most once a minute, so a Publish in Studio shows up quickly.
+export const revalidate = 60;
+
 const aboutQuery = `*[_type == "aboutPage"][0]{
   title,
   intro,
